@@ -223,18 +223,22 @@
         submitBtn.disabled = true;
         submitBtn.innerText = 'பதிவு செய்யப்படுகிறது... காத்திருக்கவும்';
 
-        fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-            .then(response => {
-                formWrapper.style.display = 'none';
-                successScreen.style.display = 'block';
-                
-                speakTamil("நன்றி! உங்களை எங்கள் டீம் உடனே அழைக்கும்.");
-            })
-            .catch(error => {
-                alert('மன்னிக்கவும், ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்.');
-                submitBtn.disabled = false;
-                submitBtn.innerText = 'விவரங்களைச் சமர்ப்பிக்கவும் (Submit)';
-            });
+        fetch(scriptURL, { 
+            method: 'POST', 
+            mode: 'no-cors',
+            body: new FormData(form) 
+        })
+        .then(() => {
+            formWrapper.style.display = 'none';
+            successScreen.style.display = 'block';
+            
+            speakTamil("நன்றி! உங்களை எங்கள் டீம் உடனே அழைக்கும்.");
+        })
+        .catch(error => {
+            alert('இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.');
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'விவரங்களைச் சமர்ப்பிக்கவும் (Submit)';
+        });
     });
 </script>
 
