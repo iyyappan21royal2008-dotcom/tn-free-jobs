@@ -8,13 +8,20 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #eef2f6; margin: 0; padding: 15px; color: #222; }
         .container { max-width: 480px; margin: auto; background: #ffffff; padding: 20px; border-radius: 14px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12); }
-        .header { text-align: center; background: linear-gradient(135deg, #0b5ed7, #003580); color: white; padding: 20px 15px; border-radius: 10px; margin-bottom: 18px; }
-        .hr-badge { display: inline-block; background-color: #ffc107; color: #000; font-weight: 800; font-size: 14px; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px; }
+        
+        /* Header Section */
+        .header { text-align: center; background: linear-gradient(135deg, #0b5ed7, #003580); color: white; padding: 16px 15px 20px 15px; border-radius: 10px; margin-bottom: 18px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .hr-badge { background-color: #ffc107; color: #000; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.3px; }
+        .header-call-btn { background-color: #198754; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 13px; padding: 6px 12px; border-radius: 20px; border: 1.5px solid #ffffff; }
         .header h2 { margin: 0 0 6px 0; font-size: 21px; }
-        .header p { margin: 0 0 12px 0; font-size: 13.5px; }
-        .header-call-btn { display: inline-block; background-color: #198754; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 8px 18px; border-radius: 25px; border: 1.5px solid #ffffff; }
-        .audio-btn { width: 100%; background: linear-gradient(135deg, #ff5722, #e64a19); color: white; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
-        .audio-icon { font-size: 26px; }
+        .header p { margin: 0; font-size: 13.5px; opacity: 0.95; }
+
+        /* Green Audio Button */
+        .audio-btn { width: 100%; background: linear-gradient(135deg, #198754, #146c43); color: white; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3); }
+        .audio-btn:active { transform: scale(0.98); }
+        .audio-icon { font-size: 24px; }
+
         .alert-box { background-color: #fff8e1; border-left: 5px solid #ffb300; padding: 12px; margin-bottom: 18px; border-radius: 6px; font-size: 13.5px; line-height: 1.6; color: #5d4037; }
         .alert-box a { color: #d32f2f; font-weight: bold; text-decoration: none; font-size: 15px; }
         .form-group { margin-bottom: 15px; }
@@ -22,12 +29,15 @@
         input[type="text"], input[type="number"], input[type="tel"], select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
         .btn-submit { width: 100%; padding: 15px; background-color: #198754; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
         .btn-submit:disabled { background-color: #6c757d; }
+        
+        /* Success Screen */
         #success-screen { display: none; text-align: center; padding: 35px 15px; animation: fadeIn 0.4s ease-in-out; }
         .checkmark-circle { width: 90px; height: 90px; border-radius: 50%; background-color: #198754; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; box-shadow: 0 6px 20px rgba(25, 135, 84, 0.4); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .checkmark { width: 28px; height: 52px; border: solid white; border-width: 0 7px 7px 0; transform: rotate(45deg); margin-top: -8px; }
         .success-title { font-size: 26px; font-weight: 800; color: #198754; margin-bottom: 10px; }
         .success-sub { font-size: 18px; font-weight: 600; color: #222; line-height: 1.6; margin-bottom: 20px; }
         .success-card { background-color: #f1f8f5; border: 1px solid #c3e6cb; border-radius: 10px; padding: 15px; font-size: 14px; color: #155724; }
+        
         @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
@@ -37,17 +47,18 @@
 <div class="container">
     <div id="form-wrapper">
         <div class="header">
-            <div class="hr-badge">HR TEAM : IYYAPPAN</div>
+            <div class="header-top">
+                <div class="hr-badge">HR TEAM : IYYAPPAN</div>
+                <a href="tel:+919344184395" class="header-call-btn">📞 9344184395</a>
+            </div>
             <h2>இலவச வேலைவாய்ப்புப் பதிவு</h2>
             <p>உங்கள் தகுதிக்கு ஏற்ற உடனடி வேலை வாய்ப்பு!</p>
-            <a href="tel:+919344184395" class="header-call-btn">📞 அழைக்க: 9344184395</a>
         </div>
 
         <button type="button" class="audio-btn" id="playAudioBtn" onclick="toggleAudio()">
             <span class="audio-icon" id="audioIcon">🔊</span>
             <span id="audioText">இங்கே தொட்டு ஆடியோவைக் கேட்கவும்</span>
         </button>
-        <audio id="voiceAudio" src="voice.mp3" onended="audioEnded()"></audio>
 
         <div class="alert-box">
             <strong>முக்கிய அறிவிப்பு:</strong> இந்தச் சேவை <b>100% முற்றிலும் இலவசம்</b>. வேலைக்காக யாரிடமும் பணம் கொடுக்க வேண்டாம். யாராவது பணம் கேட்டால் உடனே <b>HR IYYAPPAN</b> அவர்களை அழைக்கவும்: <br>
@@ -137,29 +148,95 @@
 </div>
 
 <script>
-    const audio = document.getElementById('voiceAudio');
     const audioIcon = document.getElementById('audioIcon');
     const audioText = document.getElementById('audioText');
+    let isSpeaking = false;
 
-    function toggleAudio() {
-        if (audio.paused) {
-            audio.play();
-            audioIcon.innerText = '⏸️';
-            audioText.innerText = 'ஆடியோ ஓடுகிறது... (நிறுத்த தொடவும்)';
-        } else {
-            audio.pause();
-            audioIcon.innerText = '🔊';
-            audioText.innerText = 'இங்கே தொட்டு ஆடியோவைக் கேட்கவும்';
+    function getTamilFemaleVoice() {
+        const voices = window.speechSynthesis.getVoices();
+        let tamilVoice = voices.find(v => v.lang.includes('ta') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('pallavi') || v.name.toLowerCase().includes('google')));
+        if (!tamilVoice) {
+            tamilVoice = voices.find(v => v.lang.includes('ta'));
         }
+        return tamilVoice;
     }
 
-    function audioEnded() {
-        audioIcon.innerText = '🔊';
-        audioText.innerText = 'மீண்டும் ஆடியோவைக் கேட்க தொடவும்';
+    window.speechSynthesis.onvoiceschanged = getTamilFemaleVoice;
+
+    function speakTamil(text, onEndCallback) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ta-IN';
+        
+        const voice = getTamilFemaleVoice();
+        if (voice) {
+            utterance.voice = voice;
+        }
+        
+        utterance.pitch = 1.15;
+        utterance.rate = 0.95;
+
+        utterance.onend = function() {
+            if (onEndCallback) onEndCallback();
+        };
+
+        utterance.onerror = function() {
+            if (onEndCallback) onEndCallback();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleAudio() {
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            audioIcon.innerText = '🔊';
+            audioText.innerText = 'இங்கே தொட்டு ஆடியோவைக் கேட்கவும்';
+        } else {
+            const alertMessage = "முக்கிய அறிவிப்பு. இந்தச் சேவை நூறு சதவீதம் முற்றிலும் இலவசம். வேலைக்காக யாரிடமும் பணம் கொடுக்க வேண்டாம். யாராவது பணம் கேட்டால் உடனே எச் ஆர் ஐயப்பன் அவர்களை அழைக்கவும். தொலைபேசி எண்: 9 3 4 4 1 8 4 3 9 5.";
+            
+            isSpeaking = true;
+            audioIcon.innerText = '⏸️';
+            audioText.innerText = 'ஆடியோ ஓடுகிறது... (நிறுத்த தொடவும்)';
+
+            speakTamil(alertMessage, () => {
+                isSpeaking = false;
+                audioIcon.innerText = '🔊';
+                audioText.innerText = 'மீண்டும் ஆடியோவைக் கேட்க தொடவும்';
+            });
+        }
     }
 
     const scriptURL = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5MndXa0RoY3E4aFJUU25seXJ6TWtXakxSU3RqSnVaVzc1YVVseGpCM1VQal9LS3lPeXE4RG5ueWJrRTUwSUc4ZG0yQS9leGVj');
     const form = document.forms['submit-to-google-sheet'];
     const submitBtn = document.getElementById('submitBtn');
     const formWrapper = document.getElementById('form-wrapper');
-    
+    const successScreen = document.getElementById('success-screen');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'பதிவு செய்யப்படுகிறது... காத்திருக்கவும்';
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+            .then(response => {
+                formWrapper.style.display = 'none';
+                successScreen.style.display = 'block';
+                
+                speakTamil("நன்றி! உங்களை எங்கள் டீம் உடனே அழைக்கும்.");
+            })
+            .catch(error => {
+                alert('மன்னிக்கவும், ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்.');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'விவரங்களைச் சமர்ப்பிக்கவும் (Submit)';
+            });
+    });
+</script>
+
+</body>
+</html>
