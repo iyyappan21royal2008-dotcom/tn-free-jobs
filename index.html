@@ -5,156 +5,430 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR TEAM : IYYAPPAN - இலவச வேலைவாய்ப்புப் பதிவு</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #eef2f6; margin: 0; padding: 15px; color: #222; }
-        .container { max-width: 480px; margin: auto; background: #ffffff; padding: 20px; border-radius: 14px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12); }
-        
-        /* Header Section */
-        .header { text-align: center; background: linear-gradient(135deg, #0b5ed7, #003580); color: white; padding: 16px 15px 20px 15px; border-radius: 10px; margin-bottom: 18px; }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .hr-badge { background-color: #ffc107; color: #000; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.3px; }
-        .header-call-btn { background-color: #198754; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 13px; padding: 6px 12px; border-radius: 20px; border: 1.5px solid #ffffff; }
-        .header h2 { margin: 0 0 6px 0; font-size: 21px; }
-        .header p { margin: 0; font-size: 13.5px; opacity: 0.95; }
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+        }
+        body {
+            background-color: #f3f5f8;
+            margin: 0;
+            padding: 16px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
 
-        /* Green Audio Button */
-        .audio-btn { width: 100%; background: linear-gradient(135deg, #198754, #146c43); color: white; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3); }
-        .audio-btn:active { transform: scale(0.98); }
-        .audio-icon { font-size: 24px; }
+        /* Top Corporate Bar */
+        .top-bar {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .hr-title {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #e2e8f0;
+        }
+        .call-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            background-color: #1e293b;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            transition: background 0.2s;
+        }
+        .call-link:hover {
+            background-color: #334155;
+        }
 
-        .alert-box { background-color: #fff8e1; border-left: 5px solid #ffb300; padding: 12px; margin-bottom: 18px; border-radius: 6px; font-size: 13.5px; line-height: 1.6; color: #5d4037; }
-        .alert-box a { color: #d32f2f; font-weight: bold; text-decoration: none; font-size: 15px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
-        input[type="text"], input[type="number"], input[type="tel"], select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
-        .btn-submit { width: 100%; padding: 15px; background-color: #198754; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        .btn-submit:disabled { background-color: #6c757d; }
-        
-        /* Success Screen */
-        #success-screen { display: none; text-align: center; padding: 35px 15px; animation: fadeIn 0.4s ease-in-out; }
-        .checkmark-circle { width: 90px; height: 90px; border-radius: 50%; background-color: #198754; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; box-shadow: 0 6px 20px rgba(25, 135, 84, 0.4); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .checkmark { width: 28px; height: 52px; border: solid white; border-width: 0 7px 7px 0; transform: rotate(45deg); margin-top: -8px; }
-        .success-title { font-size: 26px; font-weight: 800; color: #198754; margin-bottom: 10px; }
-        .success-sub { font-size: 18px; font-weight: 600; color: #222; line-height: 1.6; margin-bottom: 20px; }
-        .success-card { background-color: #f1f8f5; border: 1px solid #c3e6cb; border-radius: 10px; padding: 15px; font-size: 14px; color: #155724; }
-        
-        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Clean Header */
+        .header {
+            padding: 24px 20px 18px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .header p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #64748b;
+        }
+
+        .content-body {
+            padding: 20px;
+        }
+
+        /* Decent Audio Box */
+        .audio-card {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .audio-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .audio-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .audio-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .play-btn {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+            transition: transform 0.15s, background-color 0.2s;
+            flex-shrink: 0;
+        }
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Decent Note Box */
+        .note-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #1e3a8a;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13.5px;
+            color: #334155;
+            line-height: 1.7;
+        }
+        .note-title {
+            font-weight: 700;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        .note-phone {
+            color: #1e3a8a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13.5px;
+            color: #1e293b;
+        }
+        .req {
+            color: #dc2626;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14.5px;
+            color: #0f172a;
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #172554;
+        }
+        .btn-submit:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Thirukkural Motivation Footer */
+        .kural-box {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .kural-heading {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .kural-verse {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+        .kural-meaning {
+            font-size: 12.5px;
+            color: #475569;
+            margin: 0;
+        }
+
+        /* Decent Success Screen */
+        #success-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .check-badge {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: #ecfdf5;
+            border: 2px solid #10b981;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 0 auto 18px auto;
+        }
+        .success-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .success-sub {
+            font-size: 15.5px;
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .success-footer {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div id="form-wrapper">
-        <div class="header">
-            <div class="header-top">
-                <div class="hr-badge">HR TEAM : IYYAPPAN</div>
-                <a href="tel:+919344184395" class="header-call-btn">📞 9344184395</a>
-            </div>
-            <h2>இலவச வேலைவாய்ப்புப் பதிவு</h2>
-            <p>உங்கள் தகுதிக்கு ஏற்ற உடனடி வேலை வாய்ப்பு!</p>
-        </div>
-
-        <button type="button" class="audio-btn" id="playAudioBtn" onclick="toggleAudio()">
-            <span class="audio-icon" id="audioIcon">🔊</span>
-            <span id="audioText">இங்கே தொட்டு ஆடியோவைக் கேட்கவும்</span>
-        </button>
-
-        <div class="alert-box">
-            <strong>முக்கிய அறிவிப்பு:</strong> இந்தச் சேவை <b>100% முற்றிலும் இலவசம்</b>. வேலைக்காக யாரிடமும் பணம் கொடுக்க வேண்டாம். யாராவது பணம் கேட்டால் உடனே <b>HR IYYAPPAN</b> அவர்களை அழைக்கவும்: <br>
-            <a href="tel:+919344184395">📞 9344184395</a>
-        </div>
-
-        <form id="jobForm" name="submit-to-google-sheet">
-            <div class="form-group">
-                <label>1. உங்கள் பெயர் (NAME) *</label>
-                <input type="text" name="NAME" placeholder="உங்கள் முழுப் பெயரை டைப் செய்யவும்" required>
-            </div>
-            <div class="form-group">
-                <label>2. வயது (AGE) *</label>
-                <input type="number" name="AGE" min="18" max="60" placeholder="உதா: 22" required>
-            </div>
-            <div class="form-group">
-                <label>3. பாலினம் (GENDER) *</label>
-                <select name="GENDER" required>
-                    <option value="">-- தேர்ந்தெடுக்கவும் --</option>
-                    <option value="Male">ஆண் (Male)</option>
-                    <option value="Female">பெண் (Female)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>4. மொபைல் எண் / WhatsApp எண் (MOBILE NO) *</label>
-                <input type="tel" name="MOBILE NO" pattern="[0-9]{10}" placeholder="10 இலக்க மொபைல் எண்" required>
-            </div>
-            <div class="form-group">
-                <label>5. கல்வித் தகுதி (QUALIFICATION) *</label>
-                <select name="QUALIFICATION" required>
-                    <option value="">-- தேர்ந்தெடுக்கவும் --</option>
-                    <option value="8th / 10th / 12th">8th / 10th / 12th</option>
-                    <option value="ITI / Diploma">ITI / Diploma</option>
-                    <option value="Any Degree">Any Degree (B.A, B.Sc, B.Com, BBA)</option>
-                    <option value="B.E / B.Tech">B.E / B.Tech</option>
-                    <option value="No Formal Education">படிப்பு இல்லை (Uneducated)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>6. சொந்த ஊர் / மாவட்டம் (NATIVE) *</label>
-                <input type="text" name="NATIVE" placeholder="உதா: சென்னை, சேலம், மதுரை..." required>
-            </div>
-            <div class="form-group">
-                <label>7. எந்த ஊரில் வேலை வேண்டும்? (JOB LOCATION) *</label>
-                <select name="JOB LOCATION" required>
-                    <option value="">-- தேர்ந்தெடுக்கவும் --</option>
-                    <option value="Chennai">சென்னை (Chennai)</option>
-                    <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
-                    <option value="Hosur">ஓசூர் (Hosur)</option>
-                    <option value="Tiruppur">திருப்பூர் (Tiruppur)</option>
-                    <option value="Own District">சொந்த மாவட்டத்திற்குள்ளேயே</option>
-                    <option value="Anywhere in TN">தமிழ்நாட்டில் எங்கு வேண்டுமானாலும்</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>8. வேலை அனுபவம் (EXPERIENCE) *</label>
-                <select name="EXPERIENCE" required>
-                    <option value="">-- தேர்ந்தெடுக்கவும் --</option>
-                    <option value="Fresher">புதியவர் (Fresher - அனுபவம் இல்லை)</option>
-                    <option value="Experienced">அனுபவம் உள்ளது (Experienced)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>9. தங்குமிடம் / உணவு தேவையா? (Accommodation) *</label>
-                <select name="Accommodation" required>
-                    <option value="">-- தேர்ந்தெடுக்கவும் --</option>
-                    <option value="Yes, Need Room & Food">ஆம், தங்குமிடம் வேண்டும்</option>
-                    <option value="No, Day Scholar">வேண்டாம், தினமும் வந்து செல்கிறேன்</option>
-                </select>
-            </div>
-            <button type="submit" class="btn-submit" id="submitBtn">விவரங்களைச் சமர்ப்பிக்கவும் (Submit)</button>
-        </form>
+    <!-- Top Corporate Header -->
+    <div class="top-bar">
+        <div class="hr-title">HR TEAM : IYYAPPAN</div>
+        <a href="tel:+919344184395" class="call-link">📞 9344184395</a>
     </div>
 
-    <div id="success-screen">
-        <div class="checkmark-circle">
-            <div class="checkmark"></div>
+    <div id="form-wrapper">
+        <div class="header">
+            <h1>இலவச வேலைவாய்ப்புப் பதிவுப் படிவம்</h1>
+            <p>உங்கள் தகுதிக்கு ஏற்ற சரியான வேலைவாய்ப்பைப் பெற கீழே உள்ள விவரங்களைப் பூர்த்தி செய்யவும்.</p>
         </div>
-        <div class="success-title">நன்றி!</div>
-        <div class="success-sub">உங்களை எங்கள் டீம் உடனே அழைக்கும்.</div>
-        <div class="success-card">
-            <b>HR TEAM : IYYAPPAN</b><br>
-            உங்கள் விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டுவிட்டன.<br><br>
-            அவசரத் தொடர்புக்கு: <b>📞 9344184395</b>
+
+        <div class="content-body">
+            <!-- Decent Audio Section -->
+            <div class="audio-card">
+                <div class="audio-info">
+                    <span class="audio-label">ஆடியோவைக் கேட்க</span>
+                    <span class="audio-sub" id="audioStatus">தகவலைத் தமிழில் கேட்க Play பொத்தானை அழுத்தவும்</span>
+                </div>
+                <button type="button" class="play-btn" id="playAudioBtn" onclick="toggleAudio()" aria-label="Play Audio">
+                    <span id="audioIcon">▶️</span>
+                </button>
+            </div>
+
+            <!-- Note Box -->
+            <div class="note-box">
+                <span class="note-title">குறிப்பு:</span>
+                வணக்கம் நண்பர்களே, உங்களுக்கு வேலை தேவை என்றாலும் சரி, இல்லை நான் ஒரு வேலை செய்து கொண்டிருக்கிறேன் அது எனக்குப் பிடிக்கவில்லை நான் ஒரு புதிய வேலைக்கு மாற வேண்டும் என்றாலும் சரி, நீங்கள் இந்தப் படிவத்தை (Form) பூர்த்தி செய்து எங்களுக்குத் தெரியப்படுத்துங்கள். நாங்கள் உங்களைத் தொடர்பு கொண்டு உங்களுக்குத் தேவையான வேலை எங்கே உள்ளது என்பதையும், அங்கே என்ன செய்ய வேண்டும் என்பதையும் <b>முற்றிலும் இலவசமாகச்</b> செய்து தருகிறோம். மேலும், உங்களிடம் இச்செயலுக்கு யாராவது பணம் கேட்டால் உடனே மேலே உள்ள <a href="tel:+919344184395" class="note-phone">9344184395</a> என்ற எண்ணிற்கு அழைக்கவும். நன்றி.
+            </div>
+
+            <!-- Registration Form -->
+            <form id="jobForm" name="submit-to-google-sheet">
+                <div class="form-group">
+                    <label>1. உங்கள் பெயர் (NAME) <span class="req">*</span></label>
+                    <input type="text" id="applicantName" name="NAME" placeholder="உங்கள் முழுப் பெயரை உள்ளிடவும்" required>
+                </div>
+
+                <div class="form-group">
+                    <label>2. வயது (AGE) <span class="req">*</span></label>
+                    <input type="number" name="AGE" min="18" max="60" placeholder="உதா: 22" required>
+                </div>
+
+                <div class="form-group">
+                    <label>3. பாலினம் (GENDER) <span class="req">*</span></label>
+                    <select name="GENDER" required>
+                        <option value="">-- தேர்ந்தெடுக்கவும் --</option>
+                        <option value="Male">ஆண் (Male)</option>
+                        <option value="Female">பெண் (Female)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>4. மொபைல் எண் / WhatsApp எண் (MOBILE NO) <span class="req">*</span></label>
+                    <input type="tel" name="MOBILE NO" pattern="[0-9]{10}" placeholder="10 இலக்க மொபைல் எண்" required>
+                </div>
+
+                <div class="form-group">
+                    <label>5. கல்வித் தகுதி (QUALIFICATION) <span class="req">*</span></label>
+                    <select name="QUALIFICATION" required>
+                        <option value="">-- தேர்ந்தெடுக்கவும் --</option>
+                        <option value="8th / 10th / 12th">8th / 10th / 12th</option>
+                        <option value="ITI / Diploma">ITI / Diploma</option>
+                        <option value="Any Degree">Any Degree (B.A, B.Sc, B.Com, BBA)</option>
+                        <option value="B.E / B.Tech">B.E / B.Tech</option>
+                        <option value="No Formal Education">படிப்பு இல்லை (Uneducated)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>6. சொந்த ஊர் / மாவட்டம் (NATIVE) <span class="req">*</span></label>
+                    <input type="text" name="NATIVE" placeholder="உதா: சென்னை, சேலம், மதுரை..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>7. எந்த ஊரில் வேலை வேண்டும்? (JOB LOCATION) <span class="req">*</span></label>
+                    <select name="JOB LOCATION" required>
+                        <option value="">-- தேர்ந்தெடுக்கவும் --</option>
+                        <option value="Chennai">சென்னை (Chennai)</option>
+                        <option value="Coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
+                        <option value="Hosur">ஓசூர் (Hosur)</option>
+                        <option value="Tiruppur">திருப்பூர் (Tiruppur)</option>
+                        <option value="Own District">சொந்த மாவட்டத்திற்குள்ளேயே</option>
+                        <option value="Anywhere in TN">தமிழ்நாட்டில் எங்கு வேண்டுமானாலும்</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>8. வேலை அனுபவம் (EXPERIENCE) <span class="req">*</span></label>
+                    <select name="EXPERIENCE" required>
+                        <option value="">-- தேர்ந்தெடுக்கவும் --</option>
+                        <option value="Fresher">புதியவர் (Fresher - அனுபவம் இல்லை)</option>
+                        <option value="Experienced">அனுபவம் உள்ளது (Experienced)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>9. தங்குமிடம் / உணவு தேவையா? (Accommodation) <span class="req">*</span></label>
+                    <select name="Accommodation" required>
+                        <option value="">-- தேர்ந்தெடுக்கவும் --</option>
+                        <option value="Yes, Need Room & Food">ஆம், தங்குமிடம் வேண்டும்</option>
+                        <option value="No, Day Scholar">வேண்டாம், தினமும் வந்து செல்கிறேன்</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">விவரங்களைச் சமர்ப்பிக்கவும்</button>
+            </form>
+
+            <!-- Motivational Thirukkural Section -->
+            <div class="kural-box">
+                <div class="kural-heading">திருக்குறள் - ஊக்கமுடைமை</div>
+                <div class="kural-verse">
+                    "முயற்சி திருவினை ஆக்கும் முயற்றின்மை<br>
+                    இன்மை புகுத்தி விடும்."
+                </div>
+                <p class="kural-meaning">
+                    <b>பொருள்:</b> ஒரு செயலைச் செய்வதற்கான இடைவிடாத முயற்சியே ஒருவருக்குச் செல்வத்தையும் உயர்வையும் தரும்; முயற்சி இல்லாவிட்டால் வறுமையே வந்து சேரும்.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decent Personalized Success Screen -->
+    <div id="success-screen">
+        <div class="check-badge">✓</div>
+        <div class="success-title" id="thankYouHeading">நன்றி!</div>
+        <div class="success-sub" id="thankYouSub">உங்கள் விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டுவிட்டன. எங்கள் டீம் உங்களை உடனே தொடர்பு கொள்ளும்.</div>
+        <div class="success-footer">
+            <strong>HR TEAM : IYYAPPAN</strong><br>
+            தொடர்புக்கு: <b>9344184395</b>
         </div>
     </div>
 </div>
 
 <script>
     const audioIcon = document.getElementById('audioIcon');
-    const audioText = document.getElementById('audioText');
+    const audioStatus = document.getElementById('audioStatus');
     let isSpeaking = false;
 
     function getTamilFemaleVoice() {
         const voices = window.speechSynthesis.getVoices();
-        let tamilVoice = voices.find(v => v.lang.includes('ta') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('pallavi') || v.name.toLowerCase().includes('google')));
+        let tamilVoice = voices.find(v => v.lang.includes('ta') && (
+            v.name.toLowerCase().includes('female') || 
+            v.name.toLowerCase().includes('pallavi') || 
+            v.name.toLowerCase().includes('google')
+        ));
         if (!tamilVoice) {
             tamilVoice = voices.find(v => v.lang.includes('ta'));
         }
@@ -173,8 +447,8 @@
             utterance.voice = voice;
         }
         
-        utterance.pitch = 1.15;
-        utterance.rate = 0.95;
+        utterance.pitch = 1.12;
+        utterance.rate = 0.94;
 
         utterance.onend = function() {
             if (onEndCallback) onEndCallback();
@@ -191,34 +465,40 @@
         if (isSpeaking) {
             window.speechSynthesis.cancel();
             isSpeaking = false;
-            audioIcon.innerText = '🔊';
-            audioText.innerText = 'இங்கே தொட்டு ஆடியோவைக் கேட்கவும்';
+            audioIcon.innerText = '▶️';
+            audioStatus.innerText = 'தகவலைத் தமிழில் கேட்க Play பொத்தானை அழுத்தவும்';
         } else {
-            const alertMessage = "முக்கிய அறிவிப்பு. இந்தச் சேவை நூறு சதவீதம் முற்றிலும் இலவசம். வேலைக்காக யாரிடமும் பணம் கொடுக்க வேண்டாம். யாராவது பணம் கேட்டால் உடனே எச் ஆர் ஐயப்பன் அவர்களை அழைக்கவும். தொலைபேசி எண்: 9 3 4 4 1 8 4 3 9 5.";
+            const voiceMessage = "வணக்கம் நண்பர்களே. உங்களுக்கு வேலை தேவை என்றாலும் சரி, இல்லை நான் ஒரு வேலை செய்து கொண்டிருக்கிறேன் அது எனக்குப் பிடிக்கவில்லை நான் ஒரு புதிய வேலைக்கு மாற வேண்டும் என்றாலும் சரி, நீங்கள் இந்த ஃபார்மை ஃபில் செய்து எங்களுக்குத் தெரியப்படுத்துங்கள். நாங்கள் உங்களைத் தொடர்பு கொண்டு உங்களுக்குத் தேவையான வேலை எங்கே உள்ளது என்பதையும், அங்கே என்ன செய்ய வேண்டும் என்பதையும் முற்றிலும் இலவசமாகச் செய்து தருகிறோம். மேலும், உங்களிடம் இச்செயலுக்குப் பணம் கேட்டால் உடனே மேலே உள்ள நம்பருக்கு கால் செய்யவும். நன்றி.";
             
             isSpeaking = true;
             audioIcon.innerText = '⏸️';
-            audioText.innerText = 'ஆடியோ ஓடுகிறது... (நிறுத்த தொடவும்)';
+            audioStatus.innerText = 'ஆடியோ ஒலிக்கிறது... (நிறுத்த அழுத்தவும்)';
 
-            speakTamil(alertMessage, () => {
+            speakTamil(voiceMessage, () => {
                 isSpeaking = false;
-                audioIcon.innerText = '🔊';
-                audioText.innerText = 'மீண்டும் ஆடியோவைக் கேட்க தொடவும்';
+                audioIcon.innerText = '▶️';
+                audioStatus.innerText = 'மீண்டும் கேட்க Play பொத்தானை அழுத்தவும்';
             });
         }
     }
 
-    const scriptURL = atob('aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J5MndXa0RoY3E4aFJUU25seXJ6TWtXakxSU3RqSnVaVzc1YVVseGpCM1VQal9LS3lPeXE4RG5ueWJrRTUwSUc4ZG0yQS9leGVj');
+    // Updated Google Apps Script URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxMuzEfB2VnJqfatxvI7NmwUC92EFoG1LoEJhQZ7zqXUHuHG5ilW9hCCgyYW5_9H2p-JQ/exec';
+    
     const form = document.forms['submit-to-google-sheet'];
     const submitBtn = document.getElementById('submitBtn');
     const formWrapper = document.getElementById('form-wrapper');
     const successScreen = document.getElementById('success-screen');
+    const thankYouHeading = document.getElementById('thankYouHeading');
+    const thankYouSub = document.getElementById('thankYouSub');
 
     form.addEventListener('submit', e => {
         e.preventDefault();
         
         window.speechSynthesis.cancel();
         isSpeaking = false;
+
+        const userName = document.getElementById('applicantName').value.trim();
 
         submitBtn.disabled = true;
         submitBtn.innerText = 'பதிவு செய்யப்படுகிறது... காத்திருக்கவும்';
@@ -232,12 +512,15 @@
             formWrapper.style.display = 'none';
             successScreen.style.display = 'block';
             
-            speakTamil("நன்றி! உங்களை எங்கள் டீம் உடனே அழைக்கும்.");
+            thankYouHeading.innerText = `நன்றி ${userName}!`;
+            thankYouSub.innerText = `உங்கள் விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டுவிட்டன. எங்கள் டீம் உங்களை உடனே தொடர்பு கொள்ளும்.`;
+            
+            speakTamil(`நன்றி ${userName}. உங்களை எங்கள் டீம் உடனே தொடர்பு கொள்ளும்.`);
         })
         .catch(error => {
             alert('இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.');
             submitBtn.disabled = false;
-            submitBtn.innerText = 'விவரங்களைச் சமர்ப்பிக்கவும் (Submit)';
+            submitBtn.innerText = 'விவரங்களைச் சமர்ப்பிக்கவும்';
         });
     });
 </script>
